@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { loadStripe } from '@stripe/stripe-js'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
+import Image from "next/image"
 
 // Stripe
 const stripePromise = loadStripe(
@@ -133,7 +134,17 @@ export default function CheckoutPage() {
         <h1 className="text-2xl font-bold mb-6 text-center">
           Finalizar Compra
         </h1>
-
+        <div className="flex justify-center mb-6">
+          <div className="relative w-full max-w-[180px] flex center sm:max-w-[200px] aspect-[3/4]">
+            <Image
+              src="/ebookBonus.png"
+              alt="Livro Bônus Oficial"
+              fill
+              className="object-contain rounded-xl shadow-md"
+              priority
+            />
+          </div>
+        </div>
         {/* MOEDA */}
         <div className="mb-6">
           <label className="block text-sm font-medium mb-2">Moeda</label>
@@ -171,6 +182,6 @@ export default function CheckoutPage() {
           </Elements>
         )}
       </div>
-    </div>
+    </div >
   )
 }

@@ -116,7 +116,7 @@ function SuccessPageContent() {
                   <span className="font-semibold">
                     {new Intl.NumberFormat('pt-BR', {
                       style: 'currency',
-                      currency: 'BRL',
+                      currency: paymentIntent.currency.toUpperCase(),
                     }).format(paymentIntent.amount / 100)}
                   </span>
                 </div>

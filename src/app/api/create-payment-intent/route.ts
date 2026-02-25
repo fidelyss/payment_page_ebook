@@ -7,7 +7,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 export async function POST(request: NextRequest) {
   const ip = getClientIP(request)
   const userAgent = request.headers.get('user-agent') || undefined
-
+  console.log(`deveria esta aqui "otario", mas ta?: ${process.env.test}`)
   try {
     const body = await request.json()
     console.log('BODY RECEIVED:', body)
